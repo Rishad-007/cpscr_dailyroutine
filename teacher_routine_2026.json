@@ -1,0 +1,283 @@
+{
+  "teacher_info": {
+    "Year": "2026",
+    "teacher_id": "838",
+    "name": "Rishad Nur",
+    "designation": "Assistant Teacher",
+    "subject": "ICT",
+    "contact": "01770683027",
+    "total_classes": 22
+  },
+  "schedule": [
+    {
+      "day": "Sunday",
+      "periods": [
+        {
+          "period": 1,
+          "class": "Eight",
+          "section": "Jui",
+          "subject": "ICT",
+          "room": "R-No-225"
+        },
+        {
+          "period": 2,
+          "class": "Seven",
+          "section": "Korobi",
+          "subject": "ICT",
+          "room": "R-No-217"
+        },
+        {
+          "period": 3,
+          "class": "Eight",
+          "section": "Shimul",
+          "subject": "ICT",
+          "room": "KG-113"
+        },
+        {
+          "period": 4,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 5,
+          "class": "Seven",
+          "section": "Dahlia",
+          "subject": "ICT",
+          "room": "R-No-218"
+        },
+        {
+          "period": 6,
+          "class": "Six",
+          "section": "Belly",
+          "subject": "ICT",
+          "room": "NX-602"
+        },
+        {
+          "period": 7,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        }
+      ]
+    },
+    {
+      "day": "Monday",
+      "periods": [
+        {
+          "period": 1,
+          "class": "Seven",
+          "section": "Dahlia",
+          "subject": "ICT",
+          "room": "R-No-218"
+        },
+        {
+          "period": 2,
+          "class": "Six",
+          "section": "Padma",
+          "subject": "ICT",
+          "room": "R-No-122"
+        },
+        {
+          "period": 3,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 4,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 5,
+          "class": "Eight",
+          "section": "Korobi",
+          "subject": "ICT",
+          "room": "R-No-231"
+        },
+        {
+          "period": 6,
+          "class": "Nine",
+          "section": "Dahlia",
+          "subject": "ICT",
+          "room": "R-No-237"
+        },
+        {
+          "period": 7,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        }
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "periods": [
+        {
+          "period": 1,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 2,
+          "class": "Eight",
+          "section": "Shimul",
+          "subject": "ICT",
+          "room": "KG-113"
+        },
+        {
+          "period": 3,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 4,
+          "class": "Nine",
+          "section": "Padma",
+          "subject": "ICT",
+          "room": "R-No-305"
+        },
+        {
+          "period": 5,
+          "class": "Eight",
+          "section": "Jui",
+          "subject": "ICT",
+          "room": "R-No-225"
+        },
+        {
+          "period": 6,
+          "class": "Six",
+          "section": "Sheuli",
+          "subject": "ICT",
+          "room": "R-N-117"
+        },
+        {
+          "period": 7,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        }
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "periods": [
+        {
+          "period": 1,
+          "class": "Six",
+          "section": "Sheuli",
+          "subject": "ICT",
+          "room": "R-N-117"
+        },
+        {
+          "period": 2,
+          "class": "Six",
+          "section": "Padma",
+          "subject": "ICT",
+          "room": "R-No-122"
+        },
+        {
+          "period": 3,
+          "class": "Seven",
+          "section": "Korobi",
+          "subject": "ICT",
+          "room": "R-No-217"
+        },
+        {
+          "period": 4,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 5,
+          "class": "Seven",
+          "section": "Palash",
+          "subject": "ICT",
+          "room": "R-No-221"
+        },
+        {
+          "period": 6,
+          "class": "Eight",
+          "section": "Korobi",
+          "subject": "ICT",
+          "room": "R-No-231"
+        },
+        {
+          "period": 7,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        }
+      ]
+    },
+    {
+      "day": "Thursday",
+      "periods": [
+        {
+          "period": 1,
+          "class": "Nine",
+          "section": "Dahlia",
+          "subject": "ICT",
+          "room": "R-No-237"
+        },
+        {
+          "period": 2,
+          "class": "Nine",
+          "section": "Padma",
+          "subject": "ICT",
+          "room": "R-No-305"
+        },
+        {
+          "period": 3,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 4,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        },
+        {
+          "period": 5,
+          "class": "Six",
+          "section": "Belly",
+          "subject": "ICT",
+          "room": "NX-602"
+        },
+        {
+          "period": 6,
+          "class": "Seven",
+          "section": "Palash",
+          "subject": "ICT",
+          "room": "R-No-221"
+        },
+        {
+          "period": 7,
+          "class": null,
+          "section": null,
+          "subject": null,
+          "room": null
+        }
+      ]
+    }
+  ]
+}
