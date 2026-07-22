@@ -91,7 +91,7 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       align-items: center;
     }
 
@@ -171,6 +171,108 @@
       white-space: nowrap;
     }
 
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 14px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .search-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-right: 2px;
+    }
+
+    .search-bar select {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #dbe5f0;
+      background: white;
+      color: #1e293b;
+      cursor: pointer;
+      min-width: 130px;
+    }
+
+    .search-bar select:focus {
+      outline: none;
+      border-color: #1a56db;
+    }
+
+    #searchResult {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-hint {
+      font-size: 13px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    .search-noresult {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .search-result-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-result-card .search-class {
+      font-weight: 700;
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    .search-result-card .search-section {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    .search-result-card .search-subject {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .search-result-card .search-room {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    .search-lab-badge {
+      display: inline-block;
+      background: #ef4444;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
     .routine-wrapper {
       background: white;
       border-radius: 16px;
@@ -194,10 +296,10 @@
       background: #1e3a5f;
       color: white;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 14px 12px;
+      padding: 14px 10px;
       text-align: center;
       position: sticky;
       top: 0;
@@ -206,13 +308,18 @@
 
     .routine-table th:first-child {
       text-align: center;
-      width: 80px;
+      min-width: 90px;
       left: 0;
       z-index: 4;
     }
 
+    .routine-table th.break-header {
+      background: #d97706;
+      min-width: 70px;
+    }
+
     .routine-table td {
-      padding: 10px 10px;
+      padding: 10px 8px;
       text-align: center;
       border: 1px solid #e9edf2;
       vertical-align: middle;
@@ -222,8 +329,8 @@
       font-weight: 600;
       color: #1e3a5f;
       background: #f8faff;
-      font-size: 12px;
-      width: 80px;
+      font-size: 13px;
+      min-width: 90px;
       position: sticky;
       left: 0;
       z-index: 1;
@@ -231,12 +338,6 @@
 
     .routine-table tr:nth-child(even) td:first-child {
       background: #f0f4ff;
-    }
-
-    .routine-table .break-row td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 1;
     }
 
     .period-cell {
@@ -279,60 +380,37 @@
       border-radius: 20px;
     }
 
-    .pdf-banner {
-      background: linear-gradient(135deg, #1a56db 0%, #1e3a5f 100%);
+    .period-lab-badge {
+      display: inline-block;
+      background: #ef4444;
       color: white;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-radius: 16px 16px 0 0;
-    }
-
-    .pdf-banner-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .pdf-banner-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.7;
-    }
-
-    .pdf-banner-name {
-      font-size: 17px;
+      font-size: 9px;
       font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 2px;
     }
 
-    .pdf-banner-right {
-      text-align: right;
-      font-size: 13px;
-      opacity: 0.9;
-      line-height: 1.5;
+    .lab-cell {
+      background: #fef2f2;
     }
 
-    .break-row td {
+    .lab-cell:hover {
+      background: #fee2e2;
+    }
+
+    .break-cell {
       background: #fffbeb;
       border-color: #fde68a;
-      padding: 6px 10px;
     }
 
-    .break-row .break-label {
+    .break-label-cell {
       font-weight: 700;
       color: #92400e;
-      background: #fef3c7;
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .break-content {
-      font-weight: 600;
-      color: #b45309;
-      font-size: 14px;
       letter-spacing: 0.5px;
     }
 
@@ -400,7 +478,7 @@
       border-top: 1px solid #e9edf2;
       font-size: 14px;
       color: #1e293b;
-      line-height: 1.6;
+      line-height: 1.8;
       background: #fafcff;
       border-radius: 0 0 16px 16px;
     }
@@ -415,9 +493,9 @@
       color: #1e3a5f;
       font-size: 13px;
       font-weight: 600;
-      padding: 1px 10px;
+      padding: 2px 10px;
       border-radius: 20px;
-      margin: 1px 2px;
+      margin: 2px 3px;
     }
 
     .footer {
@@ -425,6 +503,41 @@
       margin-top: 24px;
       font-size: 12px;
       color: #94a3b8;
+    }
+
+    .pdf-banner {
+      background: linear-gradient(135deg, #1a56db 0%, #1e3a5f 100%);
+      color: white;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .pdf-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pdf-banner-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    .pdf-banner-name {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .pdf-banner-right {
+      text-align: right;
+      font-size: 13px;
+      opacity: 0.9;
+      line-height: 1.5;
     }
 
     @media (max-width: 768px) {
@@ -473,6 +586,15 @@
         padding: 9px 16px;
       }
 
+      .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-bar select {
+        min-width: 100%;
+      }
+
       .routine-table {
         font-size: 12px;
         min-width: 580px;
@@ -480,12 +602,12 @@
 
       .routine-table th {
         font-size: 10px;
-        padding: 10px 6px;
+        padding: 10px 5px;
         letter-spacing: 0.3px;
       }
 
       .routine-table th:first-child {
-        width: 60px;
+        min-width: 70px;
       }
 
       .routine-table td {
@@ -493,7 +615,7 @@
       }
 
       .routine-table td:first-child {
-        width: 60px;
+        min-width: 70px;
         font-size: 11px;
       }
 
@@ -520,12 +642,13 @@
         padding: 1px 8px;
       }
 
-      .break-content {
-        font-size: 12px;
+      .period-lab-badge {
+        font-size: 8px;
+        padding: 1px 5px;
       }
 
-      .break-row td {
-        padding: 4px 6px;
+      .break-label-cell {
+        font-size: 10px;
       }
 
       .pdf-banner {
@@ -549,6 +672,10 @@
         font-size: 12px;
         padding: 1px 8px;
       }
+
+      .search-result-card {
+        gap: 6px;
+      }
     }
   </style>
 </head>
@@ -558,7 +685,7 @@
       <div class="header-top">
         <div>
           <div class="header-title">Weekly Class Routine</div>
-          <div class="header-name" id="teacherName">Md. Rishad Nur</div>
+          <div class="header-name" id="teacherName">Rishad Nur</div>
           <div class="header-sub" id="teacherSub">Assistant Teacher &middot; ICT</div>
         </div>
         <div class="header-stats" id="headerStats">
@@ -586,11 +713,34 @@
       </div>
     </div>
 
+    <div class="search-bar">
+      <span class="search-label">Search:</span>
+      <select id="searchDay">
+        <option value="">Select Day</option>
+        <option value="Sunday">Sunday</option>
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+      </select>
+      <select id="searchPeriod">
+        <option value="">Select Period</option>
+        <option value="1">Period 1</option>
+        <option value="2">Period 2</option>
+        <option value="3">Period 3</option>
+        <option value="4">Period 4</option>
+        <option value="5">Period 5</option>
+        <option value="6">Period 6</option>
+        <option value="7">Period 7</option>
+      </select>
+      <div id="searchResult"><span class="search-hint">Select a day and period to view details</span></div>
+    </div>
+
     <div class="routine-wrapper" id="routineWrapper">
       <div class="pdf-banner" id="pdfBanner">
         <div class="pdf-banner-left">
           <div class="pdf-banner-title">Weekly Class Routine</div>
-          <div class="pdf-banner-name" id="pdfTeacherName">Md. Rishad Nur</div>
+          <div class="pdf-banner-name" id="pdfTeacherName">Rishad Nur</div>
         </div>
         <div class="pdf-banner-right" id="pdfTeacherMeta">ID: 838 | Year: 2026</div>
       </div>
@@ -611,7 +761,7 @@
       "teacher_info": {
         "Year": "2026",
         "teacher_id": "838",
-        "name": "Md. Rishad Nur",
+        "name": "Rishad Nur",
         "designation": "Assistant Teacher",
         "subject": "ICT",
         "contact": "01770683027",
@@ -621,11 +771,11 @@
         {
           "day": "Sunday",
           "periods": [
-            { "period": 1, "class": "Eight", "section": "Jui", "subject": "ICT", "room": "R-No-225" },
-            { "period": 2, "class": "Seven", "section": "Korobi", "subject": "ICT", "room": "R-No-217" },
-            { "period": 3, "class": "Eight", "section": "Shimul", "subject": "ICT", "room": "KG-113" },
+            { "period": 1, "class": "Eight", "section": "Jui", "subject": "ICT", "room": "MB-225" },
+            { "period": 2, "class": "Seven", "section": "Korobi", "subject": "ICT", "room": "MB-217" },
+            { "period": 3, "class": "Eight", "section": "Shimul", "subject": "ICT", "room": "G8-501" },
             { "period": 4, "class": null, "section": null, "subject": null, "room": null },
-            { "period": 5, "class": "Seven", "section": "Dahlia", "subject": "ICT", "room": "R-No-218" },
+            { "period": 5, "class": "Seven", "section": "Dahlia", "subject": "ICT", "room": "MB-218" },
             { "period": 6, "class": "Six", "section": "Belly", "subject": "ICT", "room": "NX-602" },
             { "period": 7, "class": null, "section": null, "subject": null, "room": null }
           ]
@@ -633,12 +783,12 @@
         {
           "day": "Monday",
           "periods": [
-            { "period": 1, "class": "Seven", "section": "Dahlia", "subject": "ICT", "room": "R-No-218" },
-            { "period": 2, "class": "Six", "section": "Padma", "subject": "ICT", "room": "R-No-122" },
+            { "period": 1, "class": "Seven", "section": "Dahlia", "subject": "ICT", "room": "MB-218" },
+            { "period": 2, "class": "Six", "section": "Padma", "subject": "ICT", "room": "MB-122" },
             { "period": 3, "class": null, "section": null, "subject": null, "room": null },
             { "period": 4, "class": null, "section": null, "subject": null, "room": null },
-            { "period": 5, "class": "Eight", "section": "Korobi", "subject": "ICT", "room": "R-No-231" },
-            { "period": 6, "class": "Nine", "section": "Dahlia", "subject": "ICT", "room": "R-No-237" },
+            { "period": 5, "class": "Eight", "section": "Korobi", "subject": "ICT", "room": "MB-231" },
+            { "period": 6, "class": "Nine", "section": "Dahlia", "subject": "ICT", "room": "MB-237" },
             { "period": 7, "class": null, "section": null, "subject": null, "room": null }
           ]
         },
@@ -646,35 +796,35 @@
           "day": "Tuesday",
           "periods": [
             { "period": 1, "class": null, "section": null, "subject": null, "room": null },
-            { "period": 2, "class": "Eight", "section": "Shimul", "subject": "ICT", "room": "KG-113" },
+            { "period": 2, "class": "Eight", "section": "Shimul", "subject": "ICT", "room": "G8-501" },
             { "period": 3, "class": null, "section": null, "subject": null, "room": null },
-            { "period": 4, "class": "Nine", "section": "Padma", "subject": "ICT", "room": "R-No-305" },
-            { "period": 5, "class": "Eight", "section": "Jui", "subject": "ICT", "room": "R-No-225" },
-            { "period": 6, "class": "Six", "section": "Sheuli", "subject": "ICT", "room": "R-N-117" },
+            { "period": 4, "class": "Nine", "section": "Padma", "subject": "ICT", "room": "MB-238" },
+            { "period": 5, "class": "Eight", "section": "Jui", "subject": "ICT", "room": "MB-225" },
+            { "period": 6, "class": "Six", "section": "Sheuli", "subject": "ICT", "room": "MB-117" },
             { "period": 7, "class": null, "section": null, "subject": null, "room": null }
           ]
         },
         {
           "day": "Wednesday",
           "periods": [
-            { "period": 1, "class": "Six", "section": "Sheuli", "subject": "ICT", "room": "R-N-117" },
-            { "period": 2, "class": "Six", "section": "Padma", "subject": "ICT", "room": "R-No-122" },
-            { "period": 3, "class": "Seven", "section": "Korobi", "subject": "ICT", "room": "R-No-217" },
+            { "period": 1, "class": "Six", "section": "Sheuli", "subject": "ICT", "room": "MB-117" },
+            { "period": 2, "class": "Six", "section": "Padma", "subject": "ICT", "room": "MB-122" },
+            { "period": 3, "class": "Seven", "section": "Korobi", "subject": "ICT", "room": "MB-217" },
             { "period": 4, "class": null, "section": null, "subject": null, "room": null },
-            { "period": 5, "class": "Seven", "section": "Palash", "subject": "ICT", "room": "R-No-221" },
-            { "period": 6, "class": "Eight", "section": "Korobi", "subject": "ICT", "room": "R-No-231" },
+            { "period": 5, "class": "Seven", "section": "Palash", "subject": "ICT", "room": "MB-221" },
+            { "period": 6, "class": "Eight", "section": "Korobi", "subject": "ICT", "room": "MB-231" },
             { "period": 7, "class": null, "section": null, "subject": null, "room": null }
           ]
         },
         {
           "day": "Thursday",
           "periods": [
-            { "period": 1, "class": "Nine", "section": "Dahlia", "subject": "ICT", "room": "R-No-237" },
-            { "period": 2, "class": "Nine", "section": "Padma", "subject": "ICT", "room": "R-No-305" },
+            { "period": 1, "class": "Nine", "section": "Dahlia", "subject": "ICT", "room": "MB-237" },
+            { "period": 2, "class": "Nine", "section": "Padma", "subject": "ICT", "room": "MB-238" },
             { "period": 3, "class": null, "section": null, "subject": null, "room": null },
             { "period": 4, "class": null, "section": null, "subject": null, "room": null },
             { "period": 5, "class": "Six", "section": "Belly", "subject": "ICT", "room": "NX-602" },
-            { "period": 6, "class": "Seven", "section": "Palash", "subject": "ICT", "room": "R-No-221" },
+            { "period": 6, "class": "Seven", "section": "Palash", "subject": "ICT", "room": "MB-221" },
             { "period": 7, "class": null, "section": null, "subject": null, "room": null }
           ]
         }
@@ -686,6 +836,10 @@
 
     const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
     const PERIODS = [1, 2, 3, 4, 5, 6, 7];
+    const LAB_CLASSES = {
+      'Monday': { 6: true },
+      'Thursday': { 2: true }
+    };
 
     const $ = id => document.getElementById(id);
 
@@ -717,48 +871,59 @@
       $('headerStats').innerHTML = statsHtml.join('');
     }
 
+    function renderCell(periods, periodNum, day) {
+      const periodData = periods.find(p => p.period === periodNum);
+      if (periodData && periodData.class) {
+        const isLab = LAB_CLASSES[day] && LAB_CLASSES[day][periodNum];
+        let html = `<td${isLab ? ' class="lab-cell"' : ''}>`;
+        html += `<div class="period-cell">`;
+        if (isLab) {
+          html += `<div class="period-lab-badge">Lab</div>`;
+        }
+        html += `<div class="period-class">${periodData.class}</div>`;
+        html += `<div class="period-section">${periodData.section}</div>`;
+        html += `<div class="period-subject">${periodData.subject}</div>`;
+        if (periodData.room) {
+          html += `<div class="period-room">${periodData.room}</div>`;
+        }
+        html += `</div></td>`;
+        return html;
+      }
+      return `<td class="period-free-bg"><div class="period-cell"><div class="period-free">&mdash;</div></div></td>`;
+    }
+
     function renderRoutine(data) {
       const scheduleMap = {};
       data.schedule.forEach(dayEntry => {
         scheduleMap[dayEntry.day] = dayEntry.periods;
       });
 
-      let html = '<thead><tr><th>Period</th>';
-      DAYS.forEach(day => {
-        html += `<th>${day}</th>`;
-      });
+      let html = '<thead><tr><th>Day</th>';
+      for (let i = 1; i <= 4; i++) {
+        html += `<th>Period ${i}</th>`;
+      }
+      html += `<th class="break-header">Break</th>`;
+      for (let i = 5; i <= 7; i++) {
+        html += `<th>Period ${i}</th>`;
+      }
       html += '</tr></thead><tbody>';
 
-      PERIODS.forEach(periodNum => {
+      DAYS.forEach(day => {
         html += `<tr>`;
-        html += `<td>Period ${periodNum}</td>`;
-        DAYS.forEach(day => {
-          const periods = scheduleMap[day] || [];
-          const periodData = periods.find(p => p.period === periodNum);
-          if (periodData && periodData.class) {
-            html += `<td>`;
-            html += `<div class="period-cell">`;
-            html += `<div class="period-class">${periodData.class}</div>`;
-            html += `<div class="period-section">${periodData.section}</div>`;
-            html += `<div class="period-subject">${periodData.subject}</div>`;
-            if (periodData.room) {
-              html += `<div class="period-room">${periodData.room}</div>`;
-            }
-            html += `</div></td>`;
-          } else {
-            html += `<td class="period-free-bg"><div class="period-cell"><div class="period-free">&mdash;</div></div></td>`;
-          }
-        });
-        html += `</tr>`;
+        html += `<td>${day}</td>`;
+        const periods = scheduleMap[day] || [];
 
-        if (periodNum === 4) {
-          html += `<tr class="break-row">`;
-          html += `<td class="break-label">Break</td>`;
-          DAYS.forEach(() => {
-            html += `<td><div class="period-cell"><div class="break-content">&#x1F96B; Tiffin Break</div></div></td>`;
-          });
-          html += `</tr>`;
+        for (let i = 1; i <= 4; i++) {
+          html += renderCell(periods, i, day);
         }
+
+        html += `<td class="break-cell"><div class="period-cell"><span class="break-label-cell">&#x1F96B; Tiffin Break</span></div></td>`;
+
+        for (let i = 5; i <= 7; i++) {
+          html += renderCell(periods, i, day);
+        }
+
+        html += `</tr>`;
       });
 
       html += '</tbody>';
@@ -773,8 +938,8 @@
         day.periods.forEach(p => {
           if (p.class && p.section) {
             const abbr = CLASS_ABBR[p.class] || p.class;
-            if (!sectionMap[p.section]) sectionMap[p.section] = new Set();
-            sectionMap[p.section].add(abbr);
+            const key = abbr + '|' + p.section;
+            sectionMap[key] = { classAbbr: abbr, section: p.section };
           }
         });
       });
@@ -784,13 +949,53 @@
       const name = data.teacher_info.name || 'The teacher';
       const firstName = name.split(' ')[0];
 
-      const tags = sorted.map(s => {
-        const classes = [...sectionMap[s]].sort().join(',');
-        return `<span class="section-tag">${s}-${classes}</span>`;
+      const tags = sorted.map(k => {
+        const item = sectionMap[k];
+        return `<span class="section-tag">${item.classAbbr} - ${item.section}</span>`;
       });
 
       $('routineSummary').innerHTML =
         `<strong>${firstName}</strong> is taking <strong>${totalSections}</strong> sections: ${tags.join(' ')}`;
+    }
+
+    function updateSearch() {
+      const day = $('searchDay').value;
+      const periodVal = $('searchPeriod').value;
+      const result = $('searchResult');
+
+      if (!day || !periodVal) {
+        result.innerHTML = '<span class="search-hint">Select a day and period to view details</span>';
+        return;
+      }
+
+      const period = parseInt(periodVal);
+
+      if (!currentData) {
+        result.innerHTML = '';
+        return;
+      }
+
+      const scheduleDay = currentData.schedule.find(d => d.day === day);
+      if (!scheduleDay) {
+        result.innerHTML = '<span class="search-noresult">No classes found</span>';
+        return;
+      }
+
+      const periodData = scheduleDay.periods.find(p => p.period === period);
+      if (!periodData || !periodData.class) {
+        result.innerHTML = '<span class="search-noresult">Free period &mdash; No class</span>';
+        return;
+      }
+
+      const isLab = LAB_CLASSES[day] && LAB_CLASSES[day][period];
+      let html = '<div class="search-result-card">';
+      if (isLab) html += '<span class="search-lab-badge">Lab Class</span>';
+      html += `<span class="search-class">${periodData.class}</span>`;
+      html += `<span class="search-section">${periodData.section}</span>`;
+      html += `<span class="search-subject">${periodData.subject}</span>`;
+      if (periodData.room) html += `<span class="search-room">${periodData.room}</span>`;
+      html += '</div>';
+      result.innerHTML = html;
     }
 
     function renderAll(data, fileName) {
@@ -800,6 +1005,7 @@
       renderHeader(data.teacher_info);
       renderRoutine(data);
       renderSummary(data);
+      updateSearch();
 
       const info = data.teacher_info;
       $('pdfTeacherName').textContent = info.name || 'Unknown';
@@ -895,6 +1101,9 @@
           Download PDF`;
         }
       });
+
+      $('searchDay').addEventListener('change', updateSearch);
+      $('searchPeriod').addEventListener('change', updateSearch);
     });
   </script>
 </body>

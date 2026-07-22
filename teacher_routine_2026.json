@@ -17,21 +17,21 @@
           "class": "Eight",
           "section": "Jui",
           "subject": "ICT",
-          "room": "R-No-225"
+          "room": "MB-225"
         },
         {
           "period": 2,
           "class": "Seven",
           "section": "Korobi",
           "subject": "ICT",
-          "room": "R-No-217"
+          "room": "MB-217"
         },
         {
           "period": 3,
           "class": "Eight",
           "section": "Shimul",
           "subject": "ICT",
-          "room": "KG-113"
+          "room": "G8-501"
         },
         {
           "period": 4,
@@ -45,7 +45,7 @@
           "class": "Seven",
           "section": "Dahlia",
           "subject": "ICT",
-          "room": "R-No-218"
+          "room": "MB-218"
         },
         {
           "period": 6,
@@ -71,14 +71,14 @@
           "class": "Seven",
           "section": "Dahlia",
           "subject": "ICT",
-          "room": "R-No-218"
+          "room": "MB-218"
         },
         {
           "period": 2,
           "class": "Six",
           "section": "Padma",
           "subject": "ICT",
-          "room": "R-No-122"
+          "room": "MB-122"
         },
         {
           "period": 3,
@@ -99,14 +99,14 @@
           "class": "Eight",
           "section": "Korobi",
           "subject": "ICT",
-          "room": "R-No-231"
+          "room": "MB-231"
         },
         {
           "period": 6,
           "class": "Nine",
           "section": "Dahlia",
           "subject": "ICT",
-          "room": "R-No-237"
+          "room": "MB-237"
         },
         {
           "period": 7,
@@ -132,7 +132,7 @@
           "class": "Eight",
           "section": "Shimul",
           "subject": "ICT",
-          "room": "KG-113"
+          "room": "G8-501"
         },
         {
           "period": 3,
@@ -146,21 +146,21 @@
           "class": "Nine",
           "section": "Padma",
           "subject": "ICT",
-          "room": "R-No-305"
+          "room": "MB-238"
         },
         {
           "period": 5,
           "class": "Eight",
           "section": "Jui",
           "subject": "ICT",
-          "room": "R-No-225"
+          "room": "MB-225"
         },
         {
           "period": 6,
           "class": "Six",
           "section": "Sheuli",
           "subject": "ICT",
-          "room": "R-N-117"
+          "room": "MB-117"
         },
         {
           "period": 7,
@@ -179,21 +179,21 @@
           "class": "Six",
           "section": "Sheuli",
           "subject": "ICT",
-          "room": "R-N-117"
+          "room": "MB-117"
         },
         {
           "period": 2,
           "class": "Six",
           "section": "Padma",
           "subject": "ICT",
-          "room": "R-No-122"
+          "room": "MB-122"
         },
         {
           "period": 3,
           "class": "Seven",
           "section": "Korobi",
           "subject": "ICT",
-          "room": "R-No-217"
+          "room": "MB-217"
         },
         {
           "period": 4,
@@ -207,14 +207,14 @@
           "class": "Seven",
           "section": "Palash",
           "subject": "ICT",
-          "room": "R-No-221"
+          "room": "MB-221"
         },
         {
           "period": 6,
           "class": "Eight",
           "section": "Korobi",
           "subject": "ICT",
-          "room": "R-No-231"
+          "room": "MB-231"
         },
         {
           "period": 7,
@@ -233,14 +233,14 @@
           "class": "Nine",
           "section": "Dahlia",
           "subject": "ICT",
-          "room": "R-No-237"
+          "room": "MB-237"
         },
         {
           "period": 2,
           "class": "Nine",
           "section": "Padma",
           "subject": "ICT",
-          "room": "R-No-305"
+          "room": "MB-238"
         },
         {
           "period": 3,
@@ -268,7 +268,7 @@
           "class": "Seven",
           "section": "Palash",
           "subject": "ICT",
-          "room": "R-No-221"
+          "room": "MB-221"
         },
         {
           "period": 7,
