@@ -314,7 +314,7 @@
     }
 
     .routine-table th.break-header {
-      background: #d97706;
+      background: #78716c;
       min-width: 70px;
     }
 
@@ -394,21 +394,17 @@
     }
 
     .lab-cell {
-      background: #fef2f2;
-    }
-
-    .lab-cell:hover {
-      background: #fee2e2;
+      box-shadow: inset 3px 0 0 #ef4444;
     }
 
     .break-cell {
-      background: #fffbeb;
-      border-color: #fde68a;
+      background: #f5f5f4;
+      border-color: #d6d3d1;
     }
 
     .break-label-cell {
-      font-weight: 700;
-      color: #92400e;
+      font-weight: 600;
+      color: #57534e;
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -423,6 +419,23 @@
 
     .period-free-bg {
       background: #f8fafc;
+    }
+
+    .routine-table td.dimmed {
+      opacity: 0.4;
+    }
+
+    .routine-table td.section-active {
+      box-shadow: inset 0 0 0 2px #2563eb;
+    }
+
+    .routine-summary .section-tag:hover {
+      background: #93c5fd;
+    }
+
+    .routine-summary .section-tag.active {
+      background: #2563eb;
+      color: white;
     }
 
     .toast {
@@ -496,6 +509,8 @@
       padding: 2px 10px;
       border-radius: 20px;
       margin: 2px 3px;
+      cursor: pointer;
+      transition: all 0.15s;
     }
 
     .footer {
@@ -841,6 +856,39 @@
       'Thursday': { 2: true }
     };
 
+    const CLASS_ABBR = { 'Six': '6', 'Seven': '7', 'Eight': '8', 'Nine': '9', 'Ten': '10' };
+
+    const SECTION_COLORS = [
+      '#e0f2fe', '#dcfce7', '#fef3c7', '#ede9fe', '#e0f7fa',
+      '#fff3e0', '#f1f8e9', '#e8eaf6', '#fffbeb', '#f5f5ff',
+      '#ecfdf5', '#fef9c3'
+    ];
+
+    let sectionColorMap = {};
+
+    function getSectionKey(className, section) {
+      const abbr = CLASS_ABBR[className] || className;
+      return abbr + '|' + section;
+    }
+
+    function buildSectionColorMap(data) {
+      sectionColorMap = {};
+      let idx = 0;
+      const seen = {};
+      data.schedule.forEach(day => {
+        day.periods.forEach(p => {
+          if (p.class && p.section) {
+            const key = getSectionKey(p.class, p.section);
+            if (!seen[key]) {
+              seen[key] = true;
+              sectionColorMap[key] = SECTION_COLORS[idx % SECTION_COLORS.length];
+              idx++;
+            }
+          }
+        });
+      });
+    }
+
     const $ = id => document.getElementById(id);
 
     function showToast(message, type) {
@@ -875,7 +923,11 @@
       const periodData = periods.find(p => p.period === periodNum);
       if (periodData && periodData.class) {
         const isLab = LAB_CLASSES[day] && LAB_CLASSES[day][periodNum];
-        let html = `<td${isLab ? ' class="lab-cell"' : ''}>`;
+        const key = getSectionKey(periodData.class, periodData.section);
+        const color = sectionColorMap[key] || '';
+        const style = color ? ` style="background-color: ${color};"` : '';
+        let tdClass = isLab ? 'lab-cell' : '';
+        let html = `<td${tdClass ? ` class="${tdClass}"` : ''}${style} data-section-key="${key}">`;
         html += `<div class="period-cell">`;
         if (isLab) {
           html += `<div class="period-lab-badge">Lab</div>`;
@@ -931,7 +983,6 @@
     }
 
     function renderSummary(data) {
-      const CLASS_ABBR = { 'Six': '6', 'Seven': '7', 'Eight': '8', 'Nine': '9', 'Ten': '10' };
       const sectionMap = {};
 
       data.schedule.forEach(day => {
@@ -951,7 +1002,7 @@
 
       const tags = sorted.map(k => {
         const item = sectionMap[k];
-        return `<span class="section-tag">${item.classAbbr} - ${item.section}</span>`;
+        return `<span class="section-tag" data-section-key="${k}">${item.classAbbr} - ${item.section}</span>`;
       });
 
       $('routineSummary').innerHTML =
@@ -1002,6 +1053,7 @@
       currentData = data;
       currentFileName = fileName || 'routine.json';
       $('fileName').textContent = currentFileName;
+      buildSectionColorMap(data);
       renderHeader(data.teacher_info);
       renderRoutine(data);
       renderSummary(data);
@@ -1023,6 +1075,32 @@
       renderAll(data, fileName);
       showToast('Routine loaded successfully!', 'success');
       return true;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('[data-section-key]').forEach(c => {
+        c.classList.remove('section-active', 'dimmed');
+      });
+      document.querySelectorAll('.section-tag').forEach(t => t.classList.remove('active'));
+    }
+
+    function handleSectionTagClick(e) {
+      const tag = e.target.closest('.section-tag');
+      if (!tag) return;
+      const key = tag.dataset.sectionKey;
+      if (!key) return;
+      const wasActive = tag.classList.contains('active');
+      clearHighlights();
+      if (!wasActive) {
+        tag.classList.add('active');
+        document.querySelectorAll('[data-section-key]').forEach(cell => {
+          if (cell.dataset.sectionKey === key) {
+            cell.classList.add('section-active');
+          } else {
+            cell.classList.add('dimmed');
+          }
+        });
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1104,6 +1182,7 @@
 
       $('searchDay').addEventListener('change', updateSearch);
       $('searchPeriod').addEventListener('change', updateSearch);
+      $('routineSummary').addEventListener('click', handleSectionTagClick);
     });
   </script>
 </body>
