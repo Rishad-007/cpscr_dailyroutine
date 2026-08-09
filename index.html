@@ -171,6 +171,108 @@
       white-space: nowrap;
     }
 
+    .season-toggle {
+      display: inline-flex;
+      background: #e8eef7;
+      border-radius: 10px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .season-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .season-btn:hover {
+      color: #1e293b;
+    }
+
+    .season-btn.active {
+      background: #1a56db;
+      color: white;
+      box-shadow: 0 2px 8px rgba(26, 86, 219, 0.35);
+    }
+
+    .live-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-size: 14px;
+      font-weight: 500;
+      color: #1e293b;
+      border-left: 4px solid #10b981;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+      animation: pulse-green 1.6s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .live-bar.break {
+      border-left-color: #f59e0b;
+    }
+
+    .live-bar.break .live-dot {
+      background: #f59e0b;
+      animation-name: pulse-amber;
+    }
+
+    @keyframes pulse-amber {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .live-bar.upcoming {
+      border-left-color: #3b82f6;
+    }
+
+    .live-bar.upcoming .live-dot {
+      background: #3b82f6;
+      animation-name: pulse-blue;
+    }
+
+    @keyframes pulse-blue {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+
+    .live-bar.done,
+    .live-bar.off {
+      border-left-color: #94a3b8;
+    }
+
+    .live-bar.done .live-dot,
+    .live-bar.off .live-dot {
+      background: #94a3b8;
+      animation: none;
+    }
+
     .search-bar {
       display: flex;
       align-items: center;
@@ -318,6 +420,21 @@
       min-width: 70px;
     }
 
+    .routine-table th .th-time {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #bfdbfe;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .routine-table th.break-header .th-time {
+      color: #e7e5e4;
+    }
+
     .routine-table td {
       padding: 10px 8px;
       text-align: center;
@@ -423,6 +540,32 @@
 
     .routine-table td.dimmed {
       opacity: 0.4;
+    }
+
+    .routine-table tr.today-row td:first-child {
+      background: #dbeafe;
+      color: #1e3a5f;
+    }
+
+    .routine-table tr.today-row td:not(:first-child):not(.break-cell) {
+      background: #f5f9ff;
+    }
+
+    .routine-table td.current-slot {
+      box-shadow: inset 0 0 0 3px #f59e0b;
+      background-image: linear-gradient(rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.15));
+      position: relative;
+    }
+
+    .routine-table td.current-slot::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
     }
 
     .routine-table td.section-active {
@@ -719,6 +862,10 @@
           <input type="file" id="fileInput" accept=".json">
         </label>
         <span class="file-name" id="fileName">teacher_routine_2026.json</span>
+        <div class="season-toggle" id="seasonToggle">
+          <button class="season-btn active" data-season="summer">Summer</button>
+          <button class="season-btn" data-season="winter">Winter</button>
+        </div>
       </div>
       <div class="toolbar-right">
         <button class="btn btn-download" id="downloadBtn">
@@ -749,6 +896,11 @@
         <option value="7">Period 7</option>
       </select>
       <div id="searchResult"><span class="search-hint">Select a day and period to view details</span></div>
+    </div>
+
+    <div class="live-bar" id="liveBar">
+      <div class="live-dot"></div>
+      <span id="liveText">Checking schedule...</span>
     </div>
 
     <div class="routine-wrapper" id="routineWrapper">
@@ -851,6 +1003,56 @@
 
     const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
     const PERIODS = [1, 2, 3, 4, 5, 6, 7];
+    const DAY_INDEX = { 0: 'Sunday', 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday' };
+
+    const SEASON_TIMES = {
+      summer: {
+        label: 'Summer',
+        slots: [
+          { period: 1, start: '08:20', display: '8:20 AM' },
+          { period: 2, start: '09:05', display: '9:05 AM' },
+          { period: 3, start: '09:45', display: '9:45 AM' },
+          { period: 4, start: '10:45', display: '10:45 AM' },
+          { period: 'break', start: '11:05', end: '11:25', display: '11:05 \u2013 11:25 AM' },
+          { period: 5, start: '11:25', display: '11:25 AM' },
+          { period: 6, start: '12:10', display: '12:10 PM' },
+          { period: 7, start: '12:50', display: '12:50 PM' }
+        ]
+      },
+      winter: {
+        label: 'Winter',
+        slots: [
+          { period: 1, start: '09:10', display: '9:10 AM' },
+          { period: 2, start: '09:50', display: '9:50 AM' },
+          { period: 3, start: '10:30', display: '10:30 AM' },
+          { period: 4, start: '11:10', display: '11:10 AM' },
+          { period: 'break', start: '11:50', end: '12:10', display: '11:50 AM \u2013 12:10 PM' },
+          { period: 5, start: '12:10', display: '12:10 PM' },
+          { period: 6, start: '12:30', display: '12:30 PM' },
+          { period: 7, start: '13:30', end: '14:10', display: '1:30 \u2013 2:10 PM' }
+        ]
+      }
+    };
+
+    let currentSeason = 'summer';
+
+    function timeToMinutes(t) {
+      const parts = t.split(':');
+      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    }
+
+    function formatMinutes(m) {
+      const h24 = Math.floor(m / 60);
+      const mm = m % 60;
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return h12 + ':' + String(mm).padStart(2, '0') + ' ' + ampm;
+    }
+
+    function getTodayName() {
+      return DAY_INDEX[new Date().getDay()];
+    }
+
     const LAB_CLASSES = {
       'Monday': { 6: true },
       'Thursday': { 2: true }
@@ -927,7 +1129,7 @@
         const color = sectionColorMap[key] || '';
         const style = color ? ` style="background-color: ${color};"` : '';
         let tdClass = isLab ? 'lab-cell' : '';
-        let html = `<td${tdClass ? ` class="${tdClass}"` : ''}${style} data-section-key="${key}">`;
+        let html = `<td${tdClass ? ` class="${tdClass}"` : ''}${style} data-section-key="${key}" data-period="${periodNum}">`;
         html += `<div class="period-cell">`;
         if (isLab) {
           html += `<div class="period-lab-badge">Lab</div>`;
@@ -941,35 +1143,45 @@
         html += `</div></td>`;
         return html;
       }
-      return `<td class="period-free-bg"><div class="period-cell"><div class="period-free">&mdash;</div></div></td>`;
+      return `<td class="period-free-bg" data-period="${periodNum}"><div class="period-cell"><div class="period-free">&mdash;</div></div></td>`;
     }
 
-    function renderRoutine(data) {
+    function renderRoutine(data, season) {
       const scheduleMap = {};
       data.schedule.forEach(dayEntry => {
         scheduleMap[dayEntry.day] = dayEntry.periods;
       });
 
+      const times = SEASON_TIMES[season] || SEASON_TIMES.summer;
+
+      function slotTime(period) {
+        const slot = times.slots.find(s => s.period === period);
+        return slot ? slot.display : '';
+      }
+
       let html = '<thead><tr><th>Day</th>';
       for (let i = 1; i <= 4; i++) {
-        html += `<th>Period ${i}</th>`;
+        const t = slotTime(i);
+        html += `<th>Period ${i}${t ? `<br><span class="th-time">${t}</span>` : ''}</th>`;
       }
-      html += `<th class="break-header">Break</th>`;
+      const breakT = slotTime('break');
+      html += `<th class="break-header">Break${breakT ? `<br><span class="th-time">${breakT}</span>` : ''}</th>`;
       for (let i = 5; i <= 7; i++) {
-        html += `<th>Period ${i}</th>`;
+        const t = slotTime(i);
+        html += `<th>Period ${i}${t ? `<br><span class="th-time">${t}</span>` : ''}</th>`;
       }
       html += '</tr></thead><tbody>';
 
       DAYS.forEach(day => {
         html += `<tr>`;
-        html += `<td>${day}</td>`;
+        html += `<td data-day="${day}">${day}</td>`;
         const periods = scheduleMap[day] || [];
 
         for (let i = 1; i <= 4; i++) {
           html += renderCell(periods, i, day);
         }
 
-        html += `<td class="break-cell"><div class="period-cell"><span class="break-label-cell">&#x1F96B; Tiffin Break</span></div></td>`;
+        html += `<td class="break-cell" data-period="break"><div class="period-cell"><span class="break-label-cell">&#x1F96B; Tiffin Break</span></div></td>`;
 
         for (let i = 5; i <= 7; i++) {
           html += renderCell(periods, i, day);
@@ -1007,6 +1219,109 @@
 
       $('routineSummary').innerHTML =
         `<strong>${firstName}</strong> is taking <strong>${totalSections}</strong> sections: ${tags.join(' ')}`;
+    }
+
+    function setSeason(season) {
+      currentSeason = season === 'winter' ? 'winter' : 'summer';
+      try {
+        localStorage.setItem('routine_season', currentSeason);
+      } catch (e) {}
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.season === currentSeason);
+      });
+      if (currentData) {
+        renderRoutine(currentData, currentSeason);
+        updateLiveStatus();
+      }
+    }
+
+    function updateLiveStatus() {
+      const today = getTodayName();
+      const isSchoolDay = DAYS.includes(today);
+      const times = SEASON_TIMES[currentSeason] || SEASON_TIMES.summer;
+      const now = new Date();
+      const minutes = now.getHours() * 60 + now.getMinutes();
+
+      document.querySelectorAll('[data-day]').forEach(cell => {
+        cell.classList.remove('today-cell');
+        if (cell.parentElement) cell.parentElement.classList.remove('today-row');
+      });
+      document.querySelectorAll('[data-period]').forEach(cell => {
+        cell.classList.remove('current-slot');
+      });
+
+      if (!isSchoolDay) {
+        $('liveText').textContent = today + ' \u00b7 No class \u2014 School closed today';
+        $('liveBar').className = 'live-bar off';
+        return;
+      }
+
+      const dayCell = document.querySelector(`[data-day="${today}"]`);
+      if (dayCell) {
+        dayCell.classList.add('today-cell');
+        dayCell.parentElement.classList.add('today-row');
+      }
+
+      const slots = times.slots;
+      const ends = slots.map((s, i) => {
+        if (s.end) return timeToMinutes(s.end);
+        const next = slots[i + 1];
+        return next ? timeToMinutes(next.start) : timeToMinutes(s.start) + 45;
+      });
+
+      let current = null;
+      for (let i = 0; i < slots.length; i++) {
+        if (minutes >= timeToMinutes(slots[i].start) && minutes < ends[i]) {
+          current = { slot: slots[i], index: i };
+          break;
+        }
+      }
+
+      const firstStart = timeToMinutes(slots[0].start);
+      const lastSlot = slots[slots.length - 1];
+      const lastEnd = lastSlot.end ? timeToMinutes(lastSlot.end) : timeToMinutes(lastSlot.start) + 45;
+      const scheduleDay = currentData ? currentData.schedule.find(d => d.day === today) : null;
+
+      function classForPeriod(pn) {
+        if (!scheduleDay) return null;
+        return scheduleDay.periods.find(p => p.period === pn) || null;
+      }
+
+      if (!current) {
+        if (minutes < firstStart) {
+          $('liveText').textContent = today + ' \u00b7 School starts at ' + slots[0].display;
+          $('liveBar').className = 'live-bar upcoming';
+        } else {
+          $('liveText').textContent = today + ' \u00b7 School ended at ' + formatMinutes(lastEnd);
+          $('liveBar').className = 'live-bar done';
+        }
+        return;
+      }
+
+      const slot = current.slot;
+      const currentCell = dayCell ? dayCell.parentElement.querySelector(`[data-period="${slot.period}"]`) : null;
+      if (currentCell) {
+        currentCell.classList.add('current-slot');
+      }
+
+      const endTime = formatMinutes(ends[current.index]);
+      const base = today + ' \u00b7 ';
+
+      if (slot.period === 'break') {
+        $('liveText').textContent = base + 'Tiffin Break \u2014 until ' + endTime;
+        $('liveBar').className = 'live-bar break';
+        return;
+      }
+
+      const pd = classForPeriod(slot.period);
+      if (pd && pd.class) {
+        $('liveText').textContent = base + 'Period ' + slot.period + ' \u00b7 ' + pd.class +
+          ' (' + pd.section + ') \u00b7 ' + pd.subject +
+          (pd.room ? ' \u00b7 ' + pd.room : '') + ' \u2014 until ' + endTime;
+      } else {
+        $('liveText').textContent = base + 'Period ' + slot.period + ' \u00b7 Free period \u2014 until ' + endTime;
+      }
+      $('liveBar').className = 'live-bar live';
     }
 
     function updateSearch() {
@@ -1055,9 +1370,10 @@
       $('fileName').textContent = currentFileName;
       buildSectionColorMap(data);
       renderHeader(data.teacher_info);
-      renderRoutine(data);
+      renderRoutine(data, currentSeason);
       renderSummary(data);
       updateSearch();
+      updateLiveStatus();
 
       const info = data.teacher_info;
       $('pdfTeacherName').textContent = info.name || 'Unknown';
@@ -1104,7 +1420,18 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      try {
+        currentSeason = localStorage.getItem('routine_season') === 'winter' ? 'winter' : 'summer';
+      } catch (e) {}
+      setSeason(currentSeason);
+
       loadData(DEMO_DATA, 'teacher_routine_2026.json');
+
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        btn.addEventListener('click', () => setSeason(btn.dataset.season));
+      });
+
+      setInterval(updateLiveStatus, 10000);
 
       $('fileInput').addEventListener('change', function(e) {
         const file = e.target.files[0];
